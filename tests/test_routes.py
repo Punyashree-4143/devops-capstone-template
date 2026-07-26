@@ -139,3 +139,14 @@ class TestAccountService(TestCase):
         self.assertEqual(data["email"], test_account.email)
         self.assertEqual(data["address"], test_account.address)
         self.assertEqual(data["phone_number"], test_account.phone_number)
+
+    def test_list_all_accounts(self):
+        """It should Get a list of Accounts"""
+        self._create_accounts(5)
+
+        response = self.client.get(BASE_URL)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+
+        accounts = response.get_json()
+        self.assertEqual(len(accounts), 5)

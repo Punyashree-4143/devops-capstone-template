@@ -56,13 +56,20 @@ def create_accounts():
     return make_response(
         jsonify(message), status.HTTP_201_CREATED, {"Location": location_url}
     )
-
 ######################################################################
 # LIST ALL ACCOUNTS
 ######################################################################
+@app.route("/accounts", methods=["GET"])
+def list_accounts():
+    """
+    Returns all of the Accounts
+    """
+    app.logger.info("Request to list Accounts...")
 
-# ... place you code here to LIST accounts ...
+    accounts = Account.all()
+    results = [account.serialize() for account in accounts]
 
+    return jsonify(results), status.HTTP_200_OK
 
 ######################################################################
 # READ AN ACCOUNT

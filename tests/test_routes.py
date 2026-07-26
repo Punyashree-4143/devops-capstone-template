@@ -150,3 +150,21 @@ class TestAccountService(TestCase):
 
         accounts = response.get_json()
         self.assertEqual(len(accounts), 5)
+
+    def test_update_account(self):
+        """It should Update an existing Account"""
+        test_account = self._create_accounts(1)[0]
+
+        new_data = test_account.serialize()
+        new_data["name"] = "Updated Name"
+
+        response = self.client.put(
+            f"{BASE_URL}/{test_account.id}",
+            json=new_data,
+            content_type="application/json"
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+
+        updated = response.get_json()
+        self.assertEqual(updated["name"], "Updated Name")
